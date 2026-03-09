@@ -1,0 +1,41 @@
+:root {
+    --bg: #0d1117; --side: #161b22; --border: #30363d;
+    --text: #c9d1d9; --accent: #2f81f7; --keyword: #ff7b72; --string: #a5d6ff;
+}
+
+body { margin: 0; font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); overflow: hidden; }
+
+/* Layouting */
+.app-container { display: flex; height: calc(100vh - 35px); }
+.status-bar { background: var(--side); height: 35px; display: flex; align-items: center; padding: 0 15px; border-bottom: 1px solid var(--border); }
+.dots { display: flex; gap: 8px; margin-right: 50px; }
+.dots span { width: 12px; height: 12px; border-radius: 50%; }
+.r { background: #ff5f56; } .y { background: #ffbd2e; } .g { background: #27c93f; }
+
+.activity-bar { width: 50px; background: #010409; display: flex; flex-direction: column; justify-content: space-between; padding: 15px 0; border-right: 1px solid var(--border); }
+.activity-bar i { color: #6e7681; margin-bottom: 25px; cursor: pointer; padding: 0 13px; }
+.activity-bar i.active { color: white; border-left: 2px solid var(--accent); }
+
+.explorer { width: 220px; background: var(--side); border-right: 1px solid var(--border); padding: 15px; }
+.explorer h6 { font-size: 11px; margin: 0 0 15px 0; opacity: 0.6; }
+.explorer ul { list-style: none; padding: 0; }
+.explorer li { padding: 8px; cursor: pointer; border-radius: 4px; display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.explorer li.active { background: #21262d; }
+
+/* Editor Area */
+.editor { flex-grow: 1; display: flex; flex-direction: column; }
+.tabs { background: #010409; display: flex; }
+.tab { padding: 10px 20px; background: var(--bg); border-top: 1px solid var(--accent); font-size: 12px; border-right: 1px solid var(--border); }
+
+.project-view { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 40px; height: 100%; }
+.mockup { width: 100%; border-radius: 12px; border: 1px solid var(--border); transition: 0.3s; }
+.mockup:hover { transform: scale(1.02); }
+
+.keyword { color: var(--keyword); } .string { color: var(--string); }
+.btn-primary { background: var(--accent); color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; }
+
+/* Responsive */
+@media (max-width: 900px) {
+    .project-view { grid-template-columns: 1fr; overflow-y: auto; }
+    .explorer { display: none; }
+}
